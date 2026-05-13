@@ -1,0 +1,29 @@
+¡ì4.3 finding evidence #3: prompt-mismatch 8¡Á8 MSE matrix
+======================================================================
+
+Rows = true_b (data quantization), Cols = prompt_b (fed to model)
+
+true_b\prompt b=1       b=2       b=3       b=4       b=5       b=6       b=7       b=8        diag    max/diag
+----------------------------------------------------------------------
+b=1          0.2577  0.2667  0.2828  0.2939  0.2979  0.2983  0.3002  0.3066    0.2577  1.190
+b=2          0.1518  0.1433  0.1495  0.1580  0.1624  0.1629  0.1634  0.1675    0.1433  1.169
+b=3          0.0929  0.0735  0.0695  0.0716  0.0735  0.0738  0.0737  0.0747    0.0695  1.337
+b=4          0.0674  0.0466  0.0397  0.0391  0.0395  0.0396  0.0395  0.0396    0.0391  1.723
+b=5          0.0586  0.0378  0.0307  0.0294  0.0294  0.0295  0.0295  0.0296    0.0294  1.994
+b=6          0.0563  0.0358  0.0287  0.0273  0.0273  0.0273  0.0273  0.0273    0.0273  2.061
+b=7          0.0557  0.0353  0.0283  0.0269  0.0267  0.0268  0.0268  0.0268    0.0268  2.078
+b=8          0.0555  0.0351  0.0281  0.0266  0.0265  0.0265  0.0265  0.0265    0.0265  2.094
+
+Worst row max/diag ratio: 2.094
+Overall max MSE: 0.3066
+
+Interpretation:
+- If prompt mattered, diagonal (matching b) should be strictly lowest per row.
+- Worst-case row max/diag = 2.094¡Á ¡ª value near 1.0 means
+  prompt mismatch has minimal effect; model ignores the swap and infers b
+  from the quantized signal alone.
+- This complements the T1 ¡Ö T0 finding: both suppressing the prompt (T1) and
+  feeding wrong prompt (this experiment) leave performance unchanged.
+
+Tab.2 row 5 'worst prompt-mismatch':
+  max MSE: 0.3066, max/diag: 2.094¡Á

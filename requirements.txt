@@ -1,0 +1,9 @@
+# Python >= 3.10 recommended.
+# Pinned to versions used to produce the released checkpoints / pickles.
+# A CUDA-enabled PyTorch is required for training; CPU is sufficient for plotting only.
+
+torch==2.5.1
+transformers==4.40.0
+numpy>=1.24,<2.0
+scipy>=1.10
+matplotlib>=3.7

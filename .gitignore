@@ -1,0 +1,24 @@
+__pycache__/
+*.pyc
+*.pyo
+.ipynb_checkpoints/
+
+# Local virtual environments
+.venv/
+venv/
+env/
+
+# Editor / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Logs / scratch
+logs/
+nohup.out
+*.log
+
+# Training scratch outputs (the released ckpts are kept under ofdm_ckpt/final/)
+ofdm_ckpt/smoke_*/
+ofdm_ckpt/*/__pycache__/

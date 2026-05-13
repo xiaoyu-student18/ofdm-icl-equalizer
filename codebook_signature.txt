@@ -1,0 +1,29 @@
+¡ì4.3 Implicit Task Inference ¡ª Lloyd codebook signature numbers
+======================================================================
+
+b   2^b     codebook_uniq  signal_uniq    cb_step     sig_step    
+----------------------------------------------------------------------
+1   2       2              2              1.5969      1.5969      
+2   4       4              4              1.0071      1.0071      
+3   8       8              8              0.6132      0.6132      
+4   16      16             16             0.3601      0.3601      
+5   32      32             32             0.2128      0.2128      
+6   64      64             64             0.1264      0.1264      
+7   128     128            128            0.0654      0.0654      
+8   256     256            256            0.0332      0.0332      
+
+Reading (for paper ¡ì4.3 text):
+- codebook_uniq column verifies Lloyd codebook has exactly 2^b distinct
+  output levels per real dim, by construction.
+- signal_uniq column: in the actual quantized Y (real+imag concatenated
+  across all pilots/antennas), the number of distinct values closely
+  matches 2^b (plus small variance from independent per-dim quantization).
+- sig_step ~= cb_step: the quantization granularity is a direct signal
+  feature available at the read-in layer (no attention needed to access).
+
+Conclusion: b is encoded redundantly in (i) the explicit prompt and
+(ii) the quantized signal's grid structure. Gradient descent during
+multi-bit training prefers path (ii) because it provides per-pilot
+information at the read-in layer with strong gradient flow, whereas
+path (i) requires propagation through attention. This explains the
+empirical T1 ¡Ö T0 finding (suppressing the prompt has no effect).
